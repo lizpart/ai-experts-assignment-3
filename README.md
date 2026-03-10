@@ -17,7 +17,7 @@ Requirements:
 
 - requirements.txt exists and is used during build (pip install -r requirements.txt)
 - pytest must be included/pinned in requirements.txt
-- The image must run tests by default (use: `CMD ["python", "-m", "pytest", "-v"]`).
+- The image must run tests by default (use: `CMD ["pytest", "-v"]`).
 - The build must install dependencies from `requirements.txt`.
 
 ### 2) requirements.txt (required)
@@ -42,6 +42,21 @@ Your tasks:
 - Identify the bug.
 - Apply the smallest possible fix to make the tests pass.
 - Keep the change minimal and reviewable (no refactors).
+
+## How to run the tests locally
+
+1. (Optional) Create and activate a virtual environment.
+2. Install dependencies:
+   - `pip install -r requirements.txt`
+3. Run the test suite:
+   - `pytest -v`
+
+## How to build and run tests with Docker
+
+1. Build the image:
+   - `docker build -t ai-experts-assignment .`
+2. Run the tests inside Docker (tests run by default via the image CMD):
+   - `docker run --rm ai-experts-assignment`
 
 ## Constraints
 
